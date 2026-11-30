@@ -5,6 +5,7 @@ dependencies:
   - python=3.12
   - numpy
   - pandas
+  - duckdb      # SQL database inside Python (catalogue, test set, results)
   # On conda-forge, plain "matplotlib" also pulls in Qt (PySide6, LLVM, libclang; about 800 MB),
   # which is only needed for desktop plot windows. PNGs and notebooks work without it.
   - matplotlib-base

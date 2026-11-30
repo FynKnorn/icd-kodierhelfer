@@ -1,0 +1,17 @@
+# Macht den Code in src/kodierhelfer als Python-Paket installierbar, damit Notebooks, Skripte
+# und Tests alle `import kodierhelfer` schreiben können. Abhängigkeiten stehen in environment.yml.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icd-kodierhelfer"
+version = "0.1.0"
+description = "ICD-Kodierhelfer: Wie gut schlägt eine KI den richtigen Diagnoseschlüssel vor?"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Fyn Knorn" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
