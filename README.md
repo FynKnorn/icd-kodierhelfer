@@ -1,35 +1,40 @@
-# icd-kodierhelfer
+# ICD-Kodierhelfer: Wie gut schlägt eine KI den richtigen Diagnoseschlüssel vor?
 
-What is this about? One or two sentences: which question does it answer, and what is the result?
+Im Krankenhaus bekommt jede Diagnose einen Schlüssel aus der ICD-10-GM, einem Katalog mit über 10.000 Codes. Dieses Projekt baut einen kleinen KI-Assistenten, der zu einer Diagnose in Alltagssprache („Zucker mit Fußgeschwür“) passende Codes vorschlägt und begründet. Vor allem aber misst es, wie gut, wie teuer und wie schnell das ist, und wann der Assistent lieber „unsicher“ sagen sollte. Die Ergebnisse zeigt ein Qualitäts-Dashboard.
 
-## Setup
+Das Projekt ist ein unabhängiger Prototyp mit öffentlichen Daten. Es verarbeitet keine Patientendaten und ist kein Medizinprodukt: Die KI schlägt vor, ein Mensch entscheidet.
 
-```bash
-conda env create -f environment.yml
-conda activate icd-kodierhelfer
-```
+<details>
+<summary>English summary</summary>
 
-After adding packages to `environment.yml`:
+A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classification used in hospital billing) for diagnoses written in everyday language, with a short justification. The focus is on evaluation: accuracy on 3-character and full codes, calibration of the assistant's confidence, cost per 1,000 requests and latency, compared across a search-only baseline, an LLM alone and an LLM with retrieval (RAG), for a local and a cloud model. Test cases come from the official alphabetical index (synonyms that do not appear verbatim in the classification) plus hand-written diagnosis lines. Results feed a quality dashboard. No patient data, not a medical device. Status: set up, data download pending.
 
-```bash
-conda env update -f environment.yml --prune
-```
+</details>
 
-## Data
+## Fahrplan
 
-| What | Source | License |
+1. Daten: ICD-10-GM 2026 (Systematik und Alphabet) vom BfArM laden und in DuckDB aufbereiten
+2. Testdatensatz: Einträge aus dem Alphabet, die nicht wörtlich in der Systematik stehen, dazu von Hand geschriebene Diagnosezeilen
+3. Grundlinie ohne KI: Textsuche (BM25) über die Systematik
+4. KI-Assistent: Suche liefert Kandidaten, ein Sprachmodell wählt und begründet oder sagt „unsicher“ (RAG)
+5. Bewertung: Treffer, Kalibrierung, Kosten und Antwortzeit je Variante, Fehleranalyse von Hand
+6. Qualitäts-Dashboard und kurzer Bericht
+
+## Daten
+
+| Was | Quelle | Bedingungen |
 |---|---|---|
-| *what the data shows* | [*provider*](https://example.org), downloaded *YYYY-MM-DD* | *license* |
+| ICD-10-GM 2026, Systematik (ClaML/XML) und Alphabetisches Verzeichnis (EDV-Fassung) | [BfArM](https://www.bfarm.de/DE/Kodiersysteme/Services/Downloads/_node.html) | Downloadbedingungen des BfArM: Nutzung frei, Weitergabe nur unverändert und mit Quellenangabe |
 
-Data is not versioned. It lives in `data/`, which Git ignores apart from the empty folder.
+Daten liegen nicht im Repo, sondern in `data/`, das Git bis auf den leeren Ordner ignoriert. Der Download verlangt, die Bedingungen des BfArM anzunehmen, deshalb laden Nutzerinnen und Nutzer die Dateien selbst und legen sie nach `data/raw`.
 
-## Structure
+## Aufbau
 
-The layout follows [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.org/).
+Die Ordner folgen [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.org/).
 
-| Folder | Contents |
+| Ordner | Inhalt |
 |---|---|
-| `notebooks/` | Jupyter notebooks for exploration and analysis |
-| `src/` | reusable Python code |
-| `data/` | data (not in the repo) |
-| `results/` | figures and tables |
+| `src/` | Python-Paket |
+| `notebooks/` | Jupyter-Notebooks zum Erkunden |
+| `data/` | Daten (nicht im Repo) |
+| `results/` | Abbildungen und Tabellen |
