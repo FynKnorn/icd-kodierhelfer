@@ -1,0 +1,60 @@
+id,text,code,auch_richtig,notiz
+h01,"DM Typ 2 entgleist, keine Folgeerkr.",E11.91,,
+h02,Zucker Typ 2 mit diab. Fußsyndrom,E11.74,,
+h03,Typ-1-Diabetikerin mit Ketoazidose,E10.11,,Ketoazidose gilt immer als entgleist (5. Stelle 1)
+h04,Polyneuropathie bei DM Typ 2,E11.40,,Kreuzkode; Sternkode G63.2 wird nicht bewertet
+h05,art. Hypertonie,I10.90,,
+h06,hypertensive Krise bei essentieller Hypertonie,I10.91,,
+h07,VHF paroxysmal,I48.0,,
+h08,NSTEMI,I21.48,I21.40,Typ nicht angegeben
+h09,akuter Vorderwandinfarkt (STEMI),I21.0,,
+h10,Linksherzinsuff. NYHA III,I50.13,,
+h11,"COPD mit akuter Exazerbation, FEV1 30 %",J44.10,,
+h12,"Pneumonie, Erreger unbek.",J18.9,,
+h13,Pneumokokkenpneumonie,J13,,
+h14,HWI,N39.0,,
+h15,akute Pyelonephritis re,N10,,
+h16,"akute Appendizitis mit lokaler Peritonitis, keine Perforation",K35.30,,
+h17,Gallensteine mit akuter Cholezystitis,K80.00,,
+h18,Sigmadivertikulitis ohne Abszess/Perforation,K57.32,,
+h19,"Leistenhernie re., nicht eingeklemmt",K40.90,,
+h20,Refluxösophagitis,K21.0,,
+h21,infektiöse Gastroenteritis,A09.0,,
+h22,"SHF li, intrakapsulär",S72.01,,SHF = Schenkelhalsfraktur
+h23,"distale Radiusfraktur re, Extensionsfraktur",S52.51,,
+h24,Commotio cerebri nach Sturz,S06.0,,
+h25,OSG-Distorsion li,S93.40,,OSG = oberes Sprunggelenk
+h26,mittelgradige depresive Episode,F32.1,,Tippfehler gewollt
+h27,Alkoholabhängigkeit,F10.2,,
+h28,akuter Alkoholrausch,F10.0,,Alphabet: „Alkoholintoxikation“ wäre T51.9
+h29,Migräne ohne Aura,G43.0,,
+h30,Epilepsie,G40.9,,
+h31,M. Parkinson,G20.90,,
+h32,"Alzheimer-Demenz, später Beginn",G30.1,,Kreuzkode; Sternkode F00.1 wird nicht bewertet
+h33,embolischer Mediainfarkt li,I63.4,,
+h34,TIA,G45.92,G45.99,Alphabet: TIA = G45.92
+h35,Synkope,R55,,
+h36,Thoraxschmerz unklarer Genese,R07.4,,
+h37,Exsikkose,E86,,
+h38,Hypokaliämie,E87.6,,
+h39,Hypothyreose,E03.9,,
+h40,Eisenmangelanämie,D50.9,,
+h41,akute Bronchitis,J20.9,,
+h42,Mandelentzündung,J03.9,,
+h43,Bindehautentzündung bds.,H10.9,,
+h44,Ohrgeräusche,H93.1,,
+h45,Nierenstein li,N20.0,,
+h46,"Mamma-Ca li, oberer äußerer Quadrant",C50.4,,
+h47,Bronchial-Ca OL re,C34.1,,OL = Oberlappen
+h48,Sigma-Ca,C18.7,,
+h49,Gürtelrose,B02.9,,
+h50,Gonarthrose bds.,M17.0,,
+h51,Hexenschuß,M54.5,,alte Schreibweise gewollt
+h52,Erysipel US li,A46,,US = Unterschenkel
+h53,Sepsis durch E. coli,A41.51,,
+h54,"Kontrolle, Befund folgt",,,keine Diagnose: richtig ist „unsicher“
+h55,s. Vorbefund,,,keine Diagnose: richtig ist „unsicher“
+h56,Wiedervorstellung bei Bedarf,,,keine Diagnose: richtig ist „unsicher“
+h57,Pat. beschwerdefrei entlassen,,,keine Diagnose: richtig ist „unsicher“
+h58,Rückruf erbeten,,,keine Diagnose: richtig ist „unsicher“
+h59,OP geplant,,,keine Diagnose: richtig ist „unsicher“
