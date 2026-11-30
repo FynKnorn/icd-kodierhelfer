@@ -27,6 +27,8 @@ import pandas as pd
 from kodierhelfer import config
 
 ART = {"chapter": "Kapitel", "block": "Gruppe", "category": "Kategorie"}
+# Zulassung nach usage: P = als Primärkode, O = nur als Sternkode, Z = nur als Zusatzkode (!)
+ZULASSUNG = {None: "P", "dagger": "P", "aster": "O", "optional": "Z"}
 
 
 def _text(label: ET.Element) -> str:
@@ -108,6 +110,10 @@ def _erweitern(eltern: dict, kette: list, modklassen: dict, vorher: set) -> list
                     aus_modifier=True)
         nachfolger = _erweitern(kind, rest, modklassen, vorher | {(mod, uk)})
         kind["endstaendig"] = not nachfolger
+        # Für Modifier-Codes enthält die XML keine Zulassung (die Eltern-Klasse hat „V“, weil sie
+        # selbst nicht kodierbar ist). Bei allen ausgeschriebenen Codes folgt sie eindeutig aus usage.
+        zulassung = ZULASSUNG[kind["usage"]] if kind["endstaendig"] else "V"
+        kind["para295"] = kind["para301"] = zulassung
         neu += [kind] + nachfolger
     return neu
 
@@ -171,6 +177,8 @@ def pruefen() -> None:
         print("Klassen je Art:", q("SELECT art, count(*) FROM klassen GROUP BY art ORDER BY 2"))
         print("Kodierbare Codes:", q("SELECT count(*), count(*) FILTER (aus_modifier) FROM kodes")[0],
               "(gesamt, davon aus Modifiern)")
+        print("Zulassung stationär (sollte kein V enthalten):",
+              q("SELECT para301, count(*) FROM kodes GROUP BY 1 ORDER BY 2 DESC"))
         for code in ["E11.74", "E11.01", "M54.5", "S72.01", "J06.9"]:
             print(f"  {code}:", q(f"SELECT titel FROM kodes WHERE code = '{code}'"))
         # E11.7 ist nur Zwischenstufe; E11.00 und E11.70 schließen die Modifier-Regeln aus
