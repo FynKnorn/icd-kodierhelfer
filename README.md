@@ -7,7 +7,7 @@ Das Projekt ist ein unabhängiger Prototyp mit öffentlichen Daten. Es verarbeit
 <details>
 <summary>English summary</summary>
 
-A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classification used in hospital billing) for diagnoses written in everyday language, with a short justification. The focus is on evaluation: accuracy on 3-character and full codes, calibration of the assistant's confidence, cost per 1,000 requests and latency, compared across a search-only baseline, an LLM alone and an LLM with retrieval (RAG), for a local and a cloud model. Test cases come from the official alphabetical index (synonyms that do not appear verbatim in the classification) plus hand-written diagnosis lines. Results feed a quality dashboard. No patient data, not a medical device. Status: steps 1–2 done (catalogue in DuckDB with 14,370 codable codes, test set of 416 cases).
+A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classification used in hospital billing) for diagnoses written in everyday language, with a short justification. The focus is on evaluation: accuracy on 3-character and full codes, calibration of the assistant's confidence, cost per 1,000 requests and latency, compared across a search-only baseline, an LLM alone and an LLM with retrieval (RAG), for a local and a cloud model. Test cases come from the official alphabetical index (synonyms that do not appear verbatim in the classification) plus hand-written diagnosis lines. Results feed a quality dashboard. No patient data, not a medical device. Status: steps 1–3 done (catalogue in DuckDB with 14,370 codable codes, test set of 416 cases, BM25 baseline).
 
 </details>
 
@@ -15,7 +15,7 @@ A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classif
 
 1. Daten: ICD-10-GM 2026 (Systematik und Alphabet) vom BfArM laden und in DuckDB aufbereiten ✓
 2. Testdatensatz: Einträge aus dem Alphabet, die nicht wörtlich in der Systematik stehen, dazu von Hand geschriebene Diagnosezeilen ✓
-3. Grundlinie ohne KI: Textsuche (BM25) über die Systematik
+3. Grundlinie ohne KI: Textsuche (BM25) über die Systematik ✓
 4. KI-Assistent: Suche liefert Kandidaten, ein Sprachmodell wählt und begründet oder sagt „unsicher“ (RAG)
 5. Bewertung: Treffer, Kalibrierung, Kosten und Antwortzeit je Variante, Fehleranalyse von Hand
 6. Qualitäts-Dashboard und kurzer Bericht
@@ -34,6 +34,10 @@ Die Systematik enthält 14.370 kodierbare Codes. Gut ein Drittel davon (4.521) s
 
 Der Testdatensatz hat zwei Teile. Der erste sind 357 Einträge aus dem Alphabet, die so nicht in der Systematik stehen, je Kapitel 17 Stück. Davon dienen 3 je Kapitel zum Ausprobieren (dev) und 14 nur der Bewertung (test). Der zweite Teil sind 59 selbst geschriebene Diagnosezeilen mit Abkürzungen, Tippfehlern und Umgangssprache ([references/testfaelle_hand.csv](references/testfaelle_hand.csv)). Sechs davon enthalten gar keine Diagnose, dort ist „unsicher“ die richtige Antwort. Die Suche durchsucht später nur die Systematik, damit die Lösung nicht schon im Suchindex steht.
 
+## Erste Ergebnisse
+
+Die Textsuche ohne KI (BM25 über Buchstaben-Dreiergruppen) findet bei Einträgen aus dem Alphabet in 36 % der Fälle den richtigen Code auf Platz 1 und in 66 % unter den ersten 20. Bei den handgeschriebenen Zeilen sind es 36 % und 74 %. Suchen nach ganzen Wörtern schneidet deutlich schlechter ab (23 % und 41 %), weil deutsche Komposita und Tippfehler dann ins Leere laufen. Die meisten Fehlschläge sind Bedeutungsfragen. „Gehirneiterung“ heißt im Katalog „intrakranieller Abszess“, die Suche landet bei „Gehirnerschütterung“. Hier soll die KI helfen.
+
 ## Nachbauen
 
 ```bash
@@ -42,6 +46,7 @@ conda activate icd-kodierhelfer
 pip install -e .
 python -m kodierhelfer.katalog   # Systematik und Alphabet aus data/raw nach data/interim/icd.duckdb
 python -m kodierhelfer.testdaten  # Testdatensatz als Tabelle testfaelle in derselben Datenbank
+python -m kodierhelfer.suche      # Grundlinie ohne KI, schreibt die Tabelle ergebnisse und zeigt die Trefferquoten
 ```
 
 ## Aufbau

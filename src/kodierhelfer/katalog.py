@@ -155,12 +155,13 @@ def bauen() -> None:
     alphabet = alphabet_lesen()
 
     config.INTERIM_DIR.mkdir(parents=True, exist_ok=True)
-    config.DB_PATH.unlink(missing_ok=True)
+    # Nur die eigenen Tabellen ersetzen: spätere Schritte (Testfälle, teure KI-Ergebnisse)
+    # liegen in derselben Datenbank und sollen ein erneutes Einlesen überstehen.
     with duckdb.connect(str(config.DB_PATH)) as con:
-        con.execute("CREATE TABLE klassen AS SELECT * FROM klassen")
-        con.execute("CREATE TABLE alphabet AS SELECT * FROM alphabet")
+        con.execute("CREATE OR REPLACE TABLE klassen AS SELECT * FROM klassen")
+        con.execute("CREATE OR REPLACE TABLE alphabet AS SELECT * FROM alphabet")
         con.execute("""
-            CREATE VIEW kodes AS
+            CREATE OR REPLACE VIEW kodes AS
             SELECT code, titel, dreisteller, gruppe, kapitel, inklusiva, exklusiva, hinweise,
                    usage, para295, para301, aus_modifier
             FROM klassen WHERE endstaendig AND art = 'Kategorie'
