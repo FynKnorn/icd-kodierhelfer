@@ -30,7 +30,7 @@ A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classif
 
 Daten liegen nicht im Repo, sondern in `data/`, das Git bis auf den leeren Ordner ignoriert. Der Download verlangt, die Bedingungen des BfArM anzunehmen, deshalb laden Nutzerinnen und Nutzer die Dateien selbst und legen sie nach `data/raw`.
 
-Die Systematik enthält 14.370 kodierbare Codes. Gut ein Drittel davon (4.521) steht nicht ausgeschrieben in der XML-Datei, sondern entsteht erst aus Bausteinen für die 4. und 5. Stelle, zum Beispiel E11.74 (Typ-2-Diabetes mit diabetischem Fußsyndrom). Das Alphabet hat 89.613 Einträge. Jeder Code, den es nennt, findet sich nach dem Einlesen auch in der Systematik wieder, das dient als Probe.
+Die Systematik enthält 14.370 kodierbare Codes. Knapp ein Drittel davon (4.521) steht nicht ausgeschrieben in der XML-Datei, sondern entsteht erst aus Bausteinen für die 4. und 5. Stelle, zum Beispiel E11.74 (Typ-2-Diabetes mit diabetischem Fußsyndrom). Das Alphabet hat 89.613 Einträge. Jeder Code, den es nennt, findet sich nach dem Einlesen auch in der Systematik wieder, das dient als Probe.
 
 ## Testdatensatz
 
