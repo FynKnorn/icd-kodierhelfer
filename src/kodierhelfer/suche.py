@@ -84,7 +84,10 @@ def suchtexte(con: duckdb.DuckDBPyConnection) -> tuple[list[str], list[str]]:
 
 
 def index_bauen(variante: str = "ngramm", con=None) -> BM25:
-    with (con or duckdb.connect(str(config.DB_PATH), read_only=True)) as c:
+    """Baut den Suchindex; eine übergebene Verbindung bleibt offen."""
+    if con is not None:
+        return BM25(*suchtexte(con), ZERLEGER[variante])
+    with duckdb.connect(str(config.DB_PATH), read_only=True) as c:
         return BM25(*suchtexte(c), ZERLEGER[variante])
 
 
