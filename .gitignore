@@ -21,3 +21,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *:Zone.Identifier
+
+# Gebautes Dashboard (python -m kodierhelfer.dashboard), wird über die Website veröffentlicht
+results/dashboard/

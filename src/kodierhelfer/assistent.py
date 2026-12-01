@@ -47,7 +47,7 @@ SCHEMA_TIPP = {
         "fachbegriff": {"type": "string"},
         "keine_diagnose": {"type": "boolean"},
         "code": {"type": "string"},
-        "sicherheit": {"type": "number"},
+        "sicherheit": {"type": "number", "minimum": 0, "maximum": 1},
     },
     "required": ["fachbegriff", "keine_diagnose", "code", "sicherheit"],
 }
@@ -66,7 +66,7 @@ def schema_wahl(kandidaten: list[str]) -> dict:
         "properties": {
             "begruendung": {"type": "string"},
             "code": {"type": "string", "enum": kandidaten + ["unsicher"]},
-            "sicherheit": {"type": "number"},
+            "sicherheit": {"type": "number", "minimum": 0, "maximum": 1},
         },
         "required": ["begruendung", "code", "sicherheit"],
     }

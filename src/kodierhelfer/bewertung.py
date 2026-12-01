@@ -55,7 +55,11 @@ def faelle(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
                NOT e.unsicher AND list_contains(list_transform(list_append(t.auch_richtig, t.code),
                                                 lambda g: left(g, 3)), left(e.code, 3)) AS richtig3,
                list_has_any(e.kandidaten, list_append(t.auch_richtig, t.code)) AS in_kandidaten,
-               e.unsicher, e.sicherheit, e.code = e.kandidaten[1] AS wie_platz1,
+               e.unsicher,
+               -- Das Modell hat seine Sicherheit vereinzelt auf einer Skala bis 10 oder 100 angegeben
+               CASE WHEN e.sicherheit > 10 THEN e.sicherheit / 100 WHEN e.sicherheit > 1 THEN e.sicherheit / 10
+                    ELSE e.sicherheit END AS sicherheit,
+               e.code = e.kandidaten[1] AS wie_platz1,
                e.zeit_s, e.tokens_ein, e.tokens_aus, coalesce(e.kosten_usd, 0) AS kosten_usd
         FROM ergebnisse e JOIN testfaelle t USING (id)
     """).df()

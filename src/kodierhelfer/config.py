@@ -16,5 +16,11 @@ SYSTEMATIK_XML = "Klassifikationsdateien/icd10gm2026syst_claml_20250912.xml"
 ALPHABET_ZIP = RAW_DIR / "icd10gm2026alpha-txt.zip"
 ALPHABET_TXT = "icd10gm2026alpha_edvtxt_20250926.txt"
 
-QUELLE = ("ICD-10-GM Version 2026, Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) "
-          "im Auftrag des Bundesministeriums für Gesundheit (BMG)")
+# Quellenangabe nach § 63 UrhG, gekürzt aus dem Anhang der Downloadbedingungen (Stand 1.8.2025)
+QUELLE = ("ICD-10-GM Version 2026, Systematisches und Alphabetisches Verzeichnis. Herausgegeben vom "
+          "Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des Bundesministeriums "
+          "für Gesundheit (BMG); die Erstellung erfolgt unter Verwendung der maschinenlesbaren Fassung des "
+          "BfArM. Die Systematik beruht auf der ICD-10 der WHO (© Weltgesundheitsorganisation 1992) und der "
+          "australischen ICD-10-AM, First Edition (© Commonwealth of Australia 1998); für die Übersetzung "
+          "ist allein das BfArM verantwortlich. Das Alphabetische Verzeichnis entstand auf Basis des "
+          "Diagnosenthesaurus des Zentralinstituts für die kassenärztliche Versorgung (Zi).")
