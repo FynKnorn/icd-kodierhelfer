@@ -1,0 +1,14 @@
+split,quelle,art,n
+dev,alphabet,falsch gewählt (andere Gruppe),8
+dev,alphabet,richtig,28
+dev,alphabet,"richtige Gruppe, falsche Endstelle",13
+dev,alphabet,richtiger Code nicht unter den Kandidaten,14
+test,alphabet,falsch gewählt (andere Gruppe),38
+test,alphabet,richtig,124
+test,alphabet,"richtige Gruppe, falsche Endstelle",49
+test,alphabet,richtiger Code nicht unter den Kandidaten,83
+test,hand,falsch gewählt (andere Gruppe),4
+test,hand,"keine Diagnose, aber Code erfunden",6
+test,hand,richtig,27
+test,hand,"richtige Gruppe, falsche Endstelle",10
+test,hand,richtiger Code nicht unter den Kandidaten,12

@@ -1,0 +1,4 @@
+split,quelle,n,a,b,top1_a,top1_b,nur_a_richtig,nur_b_richtig,p_mcnemar
+dev,alphabet,63,bm25_ngramm,mit_suche/gemma3:4b,0.4127,0.4444,4,6,0.7539
+test,alphabet,294,bm25_ngramm,mit_suche/gemma3:4b,0.3639,0.4218,6,23,0.0023
+test,hand,53,bm25_ngramm,mit_suche/gemma3:4b,0.3585,0.5094,1,9,0.0215

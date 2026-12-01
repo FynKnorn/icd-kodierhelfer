@@ -1,0 +1,7 @@
+split,quelle,ampel,n,trefferquote,anteil
+dev,alphabet,gelb,27,0.2222,0.4286
+dev,alphabet,grün,36,0.6111,0.5714
+test,alphabet,gelb,121,0.1901,0.4116
+test,alphabet,grün,173,0.5838,0.5884
+test,hand,gelb,21,0.4286,0.3962
+test,hand,grün,32,0.5625,0.6038

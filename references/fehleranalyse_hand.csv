@@ -1,0 +1,27 @@
+id,kategorie,notiz
+h01,Abkürzung,„DM“ nicht erkannt; E11.91 nicht unter den Kandidaten; gewählt Typ 1
+h11,Abkürzung,„COPD“/„FEV1“; J44.10 nicht unter den Kandidaten; gewählt interstitielle Lungenkrankheit
+h14,Abkürzung,„HWI“; gewählt Störung der Vestibularfunktion
+h25,Abkürzung,„OSG“; gewählt Hodentorsion (Buchstabenähnlichkeit „torsion“)
+h34,Abkürzung,„TIA“; gewählt Amaurosis fugax
+h47,Abkürzung,„Bronchial-Ca OL“; gewählt Krankheit der Bronchien
+h36,Umgangssprache,„Thoraxschmerz“ steht nicht in der Systematik; gewählt Schmerz n. n. bez.
+h37,Umgangssprache,„Exsikkose“ fehlt in der Systematik; gewählt Kryptokokkose (Buchstabenähnlichkeit)
+h42,Umgangssprache,„Mandelentzündung“ fehlt; gewählt Streptokokken-Pharyngitis
+h43,Umgangssprache,„Bindehautentzündung“ fehlt; gewählt Entzündung des Augenlides
+h44,Umgangssprache,„Ohrgeräusche“ fehlt; gewählt sonstige Symptome Kreislauf/Atmung
+h51,Umgangssprache,„Hexenschuß“ fehlt; gewählt Flüssigkeitsüberschuss (Buchstabenähnlichkeit)
+h06,Endstelle,„essentiell“ ohne Angabe benigne; gewählt benigne statt n. n. bez.
+h12,Endstelle,Erreger unbekannt; gewählt „sonstige“ statt „n. n. bez.“
+h18,Endstelle,gewählt „mit Blutung“; davon steht nichts in der Zeile
+h30,Endstelle,gewählt „sonstige“ statt „n. n. bez.“
+h31,Endstelle,gewählt „mit Wirkungsfluktuation“; davon steht nichts in der Zeile
+h39,Endstelle,gewählt „nach medizinischen Maßnahmen“; davon steht nichts in der Zeile
+h40,Endstelle,gewählt „sonstige“ statt „n. n. bez.“
+h41,Endstelle,gewählt „durch ECHO-Viren“; davon steht nichts in der Zeile
+h49,Endstelle,gewählt „generalisatus“ statt „ohne Komplikation“
+h50,Endstelle,„bds.“ übersehen; gewählt n. n. bez. statt beidseitig
+h04,Fachlich,Kodierregel Kreuz-Stern (diabetische Polyneuropathie unter E11.4-) nicht angewandt
+h13,Fachlich,Pneumonie als Sepsis kodiert (J13 war Kandidat 7)
+h17,Fachlich,Gallensteine übersehen (K80.00 war Kandidat 3)
+h21,Fachlich,virusbedingt gewählt; davon steht nichts in der Zeile (A09.0 war Kandidat 1)

@@ -7,7 +7,7 @@ Das Projekt ist ein unabhängiger Prototyp mit öffentlichen Daten. Es verarbeit
 <details>
 <summary>English summary</summary>
 
-A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classification used in hospital billing) for diagnoses written in everyday language, with a short justification. The focus is on evaluation: accuracy on 3-character and full codes, calibration of the assistant's confidence, cost per 1,000 requests and latency, compared across a search-only baseline, an LLM alone and an LLM with retrieval (RAG), for a local and a cloud model. Test cases come from the official alphabetical index (synonyms that do not appear verbatim in the classification) plus hand-written diagnosis lines. Results feed a quality dashboard. No patient data, not a medical device. Status: steps 1–4 done in a first version. On the test set, the local model gemma3:4b with retrieval gets the full code right in 42 % (index entries) and 51 % (hand-written lines), against 36 % for search alone and almost 0 % for the model alone; it never abstains.
+A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classification used in hospital billing) for diagnoses written in everyday language, with a short justification. The focus is on evaluation: accuracy on 3-character and full codes, calibration of the assistant's confidence, cost per 1,000 requests and latency, compared across a search-only baseline, an LLM alone and an LLM with retrieval (RAG), for a local and a cloud model. Test cases come from the official alphabetical index (synonyms that do not appear verbatim in the classification) plus hand-written diagnosis lines. Results feed a quality dashboard. No patient data, not a medical device. Status: steps 1–5 done in a first version. On the test set, the local model gemma3:4b with retrieval gets the full code right in 42 % (index entries) and 51 % (hand-written lines), against 36 % for search alone and almost 0 % for the model alone; it never abstains. The gain over search alone is significant (paired McNemar test, p = 0.002 and p = 0.02), but the model's stated confidence is useless (95 % claimed, 45 % correct); whether it agrees with the top search hit is a far better warning signal.
 
 </details>
 
@@ -17,7 +17,7 @@ A small AI assistant that suggests ICD-10-GM codes (the German diagnosis classif
 2. Testdatensatz: Einträge aus dem Alphabet, die nicht wörtlich in der Systematik stehen, dazu von Hand geschriebene Diagnosezeilen ✓
 3. Grundlinie ohne KI: Textsuche (BM25) über die Systematik ✓
 4. KI-Assistent: Suche liefert Kandidaten, ein Sprachmodell wählt und begründet oder sagt „unsicher“ (RAG) ✓ (erste Fassung, lokales Modell)
-5. Bewertung: Treffer, Kalibrierung, Kosten und Antwortzeit je Variante, Fehleranalyse von Hand
+5. Bewertung: Treffer, Kalibrierung, Kosten und Antwortzeit je Variante, Fehleranalyse von Hand ✓
 6. Qualitäts-Dashboard und kurzer Bericht
 
 ## Daten
@@ -40,6 +40,16 @@ Die Textsuche ohne KI (BM25 über Buchstaben-Dreiergruppen) findet bei Einträge
 
 Die KI läuft bisher als kleines lokales Modell (gemma3:4b über Ollama, nur CPU, rund 25 Sekunden je Fall), sodass keine Daten den Rechner verlassen. Aus eigenem Wissen kennt es kaum Codes (1 % richtig bei Alphabet-Einträgen). Darf es aus den 20 besten Suchtreffern wählen, steigt die Trefferquote gegenüber der Suche allein von 36 auf 42 % bei Alphabet-Einträgen und von 36 auf 51 % bei handgeschriebenen Zeilen. Bei den ersten drei Stellen sind es 59 und 70 %. „Unsicher“ sagt es nie, auch nicht bei Zeilen ohne Diagnose. Aus „Rückruf erbeten“ wird so eine Fehlbildung des Rückenmarks und aus „OSG-Distorsion“ eine Hodentorsion. Ein erster Versuch, das Modell die Diagnose vor der Suche in Fachsprache umschreiben zu lassen, hat die Suche verschlechtert und wurde verworfen.
 
+## Bewertung
+
+Der Vorsprung der KI mit Suche gegenüber der Suche allein ist kein Zufall. Auf denselben Fällen lag bei den Alphabet-Einträgen 23-mal nur die KI richtig und 6-mal nur die Suche (McNemar-Test, p = 0,002), bei den handgeschriebenen Zeilen 9-mal zu 1-mal (p = 0,02). Die Intervalle sind bei 53 Handfällen allerdings breit (51 %, 95-%-Intervall 38–64 %).
+
+Der eigenen Sicherheitsangabe des Modells kann man nicht trauen. Es nennt fast immer 0,9 oder mehr, liegt dann aber nur in 45 % der Fälle richtig. Ein besseres Warnsignal ist eine einfache Ampel, die auf dem dev-Teil festgelegt und am Testteil geprüft wurde. Wählt die KI den ersten Suchtreffer (grün), stimmt der Code bei Alphabet-Einträgen in 58 % der Fälle. Weicht sie davon ab (gelb), nur in 19 %. Bei den handgeschriebenen Zeilen ist der Abstand kleiner (56 zu 43 %).
+
+Die 26 Fehler bei den handgeschriebenen Zeilen wurden einzeln eingeordnet ([references/fehleranalyse_hand.csv](references/fehleranalyse_hand.csv)). Zwölf gehen auf die Suche zurück, die Abkürzungen („HWI“, „OSG“) und Umgangssprache („Hexenschuß“, „Mandelentzündung“) nicht kennt und dann Wörter mit ähnlichen Buchstaben liefert. Zehnmal stimmt die Gruppe, aber das Modell wählt eine Endstelle mit Angaben, die nicht in der Zeile stehen. Viermal wählt es fachlich falsch, obwohl der richtige Code zur Auswahl stand.
+
+Das lokale Modell braucht rund 7 Stunden Rechenzeit für 1.000 Anfragen. Bei angenommenen 30 Watt und 35 Cent je Kilowattstunde sind das etwa 7 Cent Strom.
+
 ## Nachbauen
 
 ```bash
@@ -49,6 +59,9 @@ pip install -e .
 python -m kodierhelfer.katalog   # Systematik und Alphabet aus data/raw nach data/interim/icd.duckdb
 python -m kodierhelfer.testdaten  # Testdatensatz als Tabelle testfaelle in derselben Datenbank
 python -m kodierhelfer.suche      # Grundlinie ohne KI, schreibt die Tabelle ergebnisse und zeigt die Trefferquoten
+ollama serve &                   # lokales Modell (einmalig: ollama pull gemma3:4b)
+python -m kodierhelfer.assistent --split test   # KI ohne und mit Suche, rund 35 s je Fall
+python -m kodierhelfer.bewertung # Intervalle, Test, Kalibrierung, Ampel, Fehlerarten → results/tables
 ```
 
 ## Aufbau
