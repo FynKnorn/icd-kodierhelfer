@@ -84,3 +84,7 @@ Die Ordner folgen [Cookiecutter Data Science](https://cookiecutter-data-science.
 | `data/` | Daten (nicht im Repo) |
 | `references/` | Selbst geschriebene Testfälle |
 | `results/` | Abbildungen und Tabellen |
+
+## Lizenz und Quellen
+
+Der Code steht unter der MIT-Lizenz ([LICENSE](LICENSE)). Die ICD-10-GM 2026 gibt das Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit heraus. Sie ist nicht im Repo und wird nach den Downloadbedingungen des BfArM selbst geladen. Die vollständige Quellenangabe steht in [config.py](src/kodierhelfer/config.py). Das Signet der Reihe zeigt die Kreisgrenzen © GeoBasis-DE / BKG (2025), Datenlizenz Deutschland – Namensnennung – Version 2.0. Die Schrift Inter steht unter der SIL Open Font License.
