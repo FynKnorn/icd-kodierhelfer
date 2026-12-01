@@ -1,8 +1,10 @@
 # ICD-Kodierhelfer: Wie gut schlägt eine KI den richtigen Diagnoseschlüssel vor?
 
-Im Krankenhaus bekommt jede Diagnose einen Schlüssel aus der ICD-10-GM, einem Katalog mit über 10.000 Codes. Dieses Projekt baut einen kleinen KI-Assistenten, der zu einer Diagnose in Alltagssprache („Zucker mit Fußgeschwür“) passende Codes vorschlägt und begründet. Vor allem aber misst es, wie gut, wie teuer und wie schnell das ist, und wann der Assistent lieber „unsicher“ sagen sollte. Die Ergebnisse zeigt ein Qualitäts-Dashboard.
+Im Krankenhaus bekommt jede Diagnose einen Schlüssel aus der ICD-10-GM, einem Katalog mit über 10.000 Codes. Dieses Projekt baut einen kleinen KI-Assistenten, der zu einer Diagnose in Alltagssprache („Zucker mit Fußgeschwür“) passende Codes vorschlägt und begründet. Vor allem aber misst es, wie gut das gelingt und wann der Assistent lieber „unsicher“ sagen sollte. Die Ergebnisse zeigt ein Qualitäts-Dashboard.
 
-Das Projekt ist ein unabhängiger Prototyp mit öffentlichen Daten. Es verarbeitet keine Patientendaten und ist kein Medizinprodukt: Die KI schlägt vor, ein Mensch entscheidet.
+Der erste Versuch nutzt bewusst ein kleines, kostenloses Sprachmodell, das nur auf einem Laptop läuft. Entsprechend bescheiden sind die Ergebnisse. Der eigentliche Ertrag ist das Gerüst aus Testfällen mit bekannter Lösung, Suche im Katalog und Bewertung, in das sich ein stärkeres Modell oder echte Diagnosetexte ohne Umbau einsetzen lassen.
+
+Das Projekt ist ein unabhängiger Prototyp mit öffentlichen Daten. Es verarbeitet keine Patientendaten und ist kein Medizinprodukt. Die KI schlägt vor, ein Mensch entscheidet.
 
 <details>
 <summary>English summary</summary>
@@ -38,7 +40,7 @@ Der Testdatensatz hat zwei Teile. Der erste sind 357 Einträge aus dem Alphabet,
 
 Die Textsuche ohne KI (BM25 über Buchstaben-Dreiergruppen) findet bei Einträgen aus dem Alphabet in 36 % der Fälle den richtigen Code auf Platz 1 und in 66 % unter den ersten 20. Bei den handgeschriebenen Zeilen sind es 36 % und 74 %. Suchen nach ganzen Wörtern schneidet deutlich schlechter ab (23 % und 41 %), weil deutsche Komposita und Tippfehler dann ins Leere laufen. Die meisten Fehlschläge sind Bedeutungsfragen. „Gehirneiterung“ heißt im Katalog „intrakranieller Abszess“, die Suche landet bei „Gehirnerschütterung“. Hier soll die KI helfen.
 
-Die KI läuft bisher als kleines lokales Modell (gemma3:4b über Ollama, nur CPU, rund 25 Sekunden je Fall), sodass keine Daten den Rechner verlassen. Aus eigenem Wissen kennt es kaum Codes (1 % richtig bei Alphabet-Einträgen). Darf es aus den 20 besten Suchtreffern wählen, steigt die Trefferquote gegenüber der Suche allein von 36 auf 42 % bei Alphabet-Einträgen und von 36 auf 51 % bei handgeschriebenen Zeilen. Bei den ersten drei Stellen sind es 59 und 70 %. „Unsicher“ sagt es nie, auch nicht bei Zeilen ohne Diagnose. Aus „Rückruf erbeten“ wird so eine Fehlbildung des Rückenmarks und aus „OSG-Distorsion“ eine Hodentorsion. Ein erster Versuch, das Modell die Diagnose vor der Suche in Fachsprache umschreiben zu lassen, hat die Suche verschlechtert und wurde verworfen.
+Die KI läuft bisher als kleines lokales Modell (gemma3:4b über Ollama, nur CPU; auf dem Test-Laptop rund 25 Sekunden je Fall, was stark vom Gerät abhängt), sodass keine Daten den Rechner verlassen. Aus eigenem Wissen kennt es kaum Codes (1 % richtig bei Alphabet-Einträgen). Darf es aus den 20 besten Suchtreffern wählen, steigt die Trefferquote gegenüber der Suche allein von 36 auf 42 % bei Alphabet-Einträgen und von 36 auf 51 % bei handgeschriebenen Zeilen. Bei den ersten drei Stellen sind es 59 und 70 %. „Unsicher“ sagt es nie, auch nicht bei Zeilen ohne Diagnose. Aus „Rückruf erbeten“ wird so eine Fehlbildung des Rückenmarks und aus „OSG-Distorsion“ eine Hodentorsion. Ein erster Versuch, das Modell die Diagnose vor der Suche in Fachsprache umschreiben zu lassen, hat die Suche verschlechtert und wurde verworfen.
 
 ## Bewertung
 
@@ -48,7 +50,14 @@ Der eigenen Sicherheitsangabe des Modells kann man nicht trauen. Es nennt fast i
 
 Die 26 Fehler bei den handgeschriebenen Zeilen wurden einzeln eingeordnet ([references/fehleranalyse_hand.csv](references/fehleranalyse_hand.csv)). Zwölf gehen auf die Suche zurück, die Abkürzungen („HWI“, „OSG“) und Umgangssprache („Hexenschuß“, „Mandelentzündung“) nicht kennt und dann Wörter mit ähnlichen Buchstaben liefert. Zehnmal stimmt die Gruppe, aber das Modell wählt eine Endstelle mit Angaben, die nicht in der Zeile stehen. Viermal wählt es fachlich falsch, obwohl der richtige Code zur Auswahl stand.
 
-Das lokale Modell braucht rund 7 Stunden Rechenzeit für 1.000 Anfragen. Bei angenommenen 30 Watt und 35 Cent je Kilowattstunde sind das etwa 7 Cent Strom.
+## Ausbau
+
+Jeder dieser Schritte lässt sich mit denselben Testfällen und derselben Bewertung messen.
+
+- **Ein stärkeres Modell einsetzen.** Das kann ein großes Cloud-Modell sein oder ein größeres lokales Modell auf einem Server mit Grafikkarte. In [modelle.py](src/kodierhelfer/modelle.py) ist das eine zusätzliche Klasse mit derselben Schnittstelle.
+- **Umgangssprache in die Suche holen.** Das Alphabetische Verzeichnis kennt rund 89.000 Begriffe wie „Hexenschuss“. Als zweiter Suchindex würde es viele Suchfehler beheben. Prüfen lässt sich das an den handgeschriebenen Zeilen, weil die Alphabet-Testfälle sonst schon im Index stünden.
+- **Zeilen ohne Diagnose aussortieren.** Die KI allein erkannte 4 von 6 solcher Zeilen. Als Vorfilter könnte der Assistent dann „unsicher“ sagen.
+- **Mit echten Texten prüfen.** Dazu gehören anonymisierte Diagnosezeilen aus einer Klinik, Nebendiagnosen und Kodierregeln wie Kreuz und Stern, gemeinsam mit Kodierfachkräften bewertet.
 
 ## Nachbauen
 

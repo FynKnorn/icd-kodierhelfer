@@ -6,7 +6,7 @@
 3. Kalibrierung: Passt die Selbsteinschätzung („90 % sicher“) zur tatsächlichen Trefferquote?
 4. Ampel: Wann sollte der Assistent lieber „unsicher“ sagen? Signal (auf dev festgelegt): Die KI
    wählt etwas anderes als den ersten Suchtreffer. Geprüft wird auf test.
-5. Fehlerarten sowie Zeit und Kosten je 1.000 Anfragen
+5. Fehlerarten; dazu die Antwortzeit (nur als Randnotiz, sie hängt stark vom Gerät ab)
 
 Ergebnis: Tabellen `bewertung_*` in DuckDB (für das Dashboard) und dieselben Zahlen als CSV in
 results/tables (nur Kennzahlen, keine Katalogtexte).
@@ -23,9 +23,6 @@ from kodierhelfer import config
 
 KI = "mit_suche/gemma3:4b"
 SUCHE = "bm25_ngramm"
-# Annahmen für die Stromkosten des lokalen Modells (Laptop unter Volllast, Haushaltsstrom)
-LEISTUNG_W = 30
-STROMPREIS_EUR_KWH = 0.35
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -77,10 +74,7 @@ def kennzahlen(df: pd.DataFrame) -> pd.DataFrame:
             "top1": k / n, "top1_lo": lo, "top1_hi": hi,
             "dreisteller": k3 / n, "dreisteller_lo": lo3, "dreisteller_hi": hi3,
             "zeit_median_s": zeit.median(), "zeit_p95_s": zeit.quantile(0.95),
-            "usd_je_1000": 1000 * g.kosten_usd.mean(),
-            "rechenzeit_h_je_1000": 1000 * zeit.mean() / 3600,
-            "strom_eur_je_1000": 1000 * zeit.mean() / 3600 * LEISTUNG_W / 1000 * STROMPREIS_EUR_KWH
-            if variante.endswith("gemma3:4b") else 0.0,
+            "usd_je_1000": 1000 * g.kosten_usd.mean(),   # API-Gebühren; lokal 0
         })
     return pd.DataFrame(zeilen)
 
@@ -154,8 +148,8 @@ def zeigen(tabellen: dict[str, pd.DataFrame]) -> None:
         k[spalte] = [f"{100 * v:.0f} % ({100 * lo:.0f}–{100 * hi:.0f})"
                      for v, lo, hi in zip(k[spalte], k[f"{spalte}_lo"], k[f"{spalte}_hi"])]
     print("Trefferquoten auf test (95-%-Intervall):")
-    print(k[["variante", "quelle", "n", "top1", "dreisteller", "zeit_median_s", "zeit_p95_s",
-             "rechenzeit_h_je_1000", "strom_eur_je_1000"]].round(2).to_string(index=False))
+    print(k[["variante", "quelle", "n", "top1", "dreisteller", "zeit_median_s", "zeit_p95_s"]]
+          .round(2).to_string(index=False))
     print("\nKI mit Suche gegen Suche allein (gepaart):")
     print(tabellen["vergleich"].round(3).to_string(index=False))
     print("\nKalibrierung (KI mit Suche):")

@@ -54,18 +54,17 @@ h3 { font-size: 13px; font-weight: 600; margin: 16px 0 8px; color: var(--leise);
 
 /* Balken mit Intervall */
 .zeilen { display: grid; gap: 6px; }
-.zeile { display: grid; grid-template-columns: minmax(150px, 30%) 1fr 52px 56px; align-items: center; gap: 10px; font-size: 13px; }
+.zeile { display: grid; grid-template-columns: minmax(150px, 30%) 1fr 52px; align-items: center; gap: 10px; font-size: 13px; }
 .zeile .name { line-height: 1.25; }
 .zeile.ki .name { font-weight: 600; }
 .zeile .wert { text-align: right; font-weight: 600; }
-.zeile .zeit { text-align: right; color: var(--blass); font-size: 12px; }
 .bahn { position: relative; height: 16px; background: var(--kachel); border-radius: 99px; }
 .bahn .fuell { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--grau); }
 .zeile.ki .bahn .fuell { background: var(--cyan); }
 .bahn .ci { position: absolute; top: 50%; height: 2px; background: var(--text); opacity: 0.55; translate: 0 -50%; }
 .bahn .ci::before, .bahn .ci::after { content: ""; position: absolute; top: -4px; height: 10px; border-left: 2px solid var(--text); }
 .bahn .ci::before { left: 0; } .bahn .ci::after { right: 0; }
-.achse { display: grid; grid-template-columns: minmax(150px, 30%) 1fr 52px 56px; gap: 10px; font-size: 11px; color: var(--blass); margin-top: 2px; }
+.achse { display: grid; grid-template-columns: minmax(150px, 30%) 1fr 52px; gap: 10px; font-size: 11px; color: var(--blass); margin-top: 2px; }
 .achse div { display: flex; justify-content: space-between; }
 
 /* Ampel und Selbsteinschätzung */
@@ -86,6 +85,11 @@ h3 { font-size: 13px; font-weight: 600; margin: 16px 0 8px; color: var(--leise);
 .legende i { width: 12px; height: 12px; border-radius: 3px; }
 .legende span { color: var(--leise); }
 .merk { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
+.ausbau { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ausbau div { background: var(--kachel); border-radius: 12px; padding: 12px 14px; border-left: 4px solid var(--cyan); font-size: 13px; color: var(--leise); line-height: 1.45; }
+.ausbau b { display: block; color: var(--text); font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+@media (max-width: 1000px) { .ausbau { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .ausbau { grid-template-columns: 1fr; } }
 
 /* Fälle */
 .filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -106,7 +110,7 @@ td .kat { display: inline-block; font-size: 11px; font-weight: 600; background: 
 .fuss h2 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
 
 @media (max-width: 1000px) { .raster { grid-template-columns: 1fr; } .kacheln { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .kacheln { grid-template-columns: 1fr; } .zeile, .achse { grid-template-columns: 110px 1fr 44px; } .zeile .zeit, .achse > :last-child { display: none; } }
+@media (max-width: 560px) { .kacheln { grid-template-columns: 1fr; } .zeile, .achse { grid-template-columns: 110px 1fr 44px; } }
 </style>
 </head>
 <body>
@@ -116,7 +120,7 @@ td .kat { display: inline-block; font-size: 11px; font-weight: 600; background: 
   <div>
     <p class="dach">Gesundheit in Daten · Nr. 2 · Qualitäts-Dashboard</p>
     <h1>Wie gut schlägt eine KI den richtigen Diagnoseschlüssel vor?</h1>
-    <p class="lead">Ein kleines Sprachmodell, das nur auf einem Laptop läuft, schlägt zu Diagnosen in Alltagssprache einen Code der ICD-10-GM 2026 vor. Gemessen an 347 Testfällen mit bekannter Lösung, verglichen mit einer reinen Textsuche.</p>
+    <p class="lead">Ein erster, bewusst kleiner Versuch. Ein kostenloses Sprachmodell, das nur auf einem Laptop läuft, schlägt zu Diagnosen in Alltagssprache einen Code der ICD-10-GM 2026 vor. Gemessen an 347 Testfällen mit bekannter Lösung und verglichen mit einer reinen Textsuche. Das Modell ist schwach, das Gerüst aus Testfällen, Suche und Bewertung trägt aber auch ein stärkeres.</p>
   </div>
   <div>
     <p class="schalter-label">Testfälle</p>
@@ -130,8 +134,8 @@ td .kat { display: inline-block; font-size: 11px; font-weight: 600; background: 
 <section class="kacheln" aria-label="Kennzahlen">
   <div class="kachel"><b>Richtiger Code mit KI und Suche</b><span class="zahl ki" id="k-top1"></span><small id="k-top1-ci"></small></div>
   <div class="kachel"><b>Gegenüber Suche allein</b><span class="zahl" id="k-plus"></span><small id="k-plus-txt"></small></div>
-  <div class="kachel"><b>Antwortzeit je Diagnose</b><span class="zahl" id="k-zeit"></span><small id="k-zeit-txt"></small></div>
-  <div class="kachel"><b>Kosten je 1.000 Diagnosen</b><span class="zahl" id="k-kosten"></span><small id="k-kosten-txt"></small></div>
+  <div class="kachel"><b>Richtige Krankheitsgruppe</b><span class="zahl ki" id="k-d3"></span><small id="k-d3-txt"></small></div>
+  <div class="kachel"><b>Richtig bei grüner Ampel</b><span class="zahl" id="k-gruen"></span><small id="k-gruen-txt"></small></div>
 </section>
 
 <div class="raster">
@@ -140,10 +144,10 @@ td .kat { display: inline-block; font-size: 11px; font-weight: 600; background: 
     <p class="erkl">Anteil der Testfälle, bei denen der vorgeschlagene Code stimmt. Der schwarze Strich zeigt den Bereich, in dem der wahre Wert mit 95 % Wahrscheinlichkeit liegt. Bei wenigen Fällen ist er breit.</p>
     <h3>Voller Code richtig</h3>
     <div class="zeilen" id="v-top1"></div>
-    <div class="achse"><span></span><div><span>0 %</span><span>50 %</span><span>100 %</span></div><span></span><span>Zeit</span></div>
+    <div class="achse"><span></span><div><span>0 %</span><span>50 %</span><span>100 %</span></div><span></span></div>
     <h3>Erste drei Stellen richtig (richtige Krankheitsgruppe)</h3>
     <div class="zeilen" id="v-d3"></div>
-    <div class="achse"><span></span><div><span>0 %</span><span>50 %</span><span>100 %</span></div><span></span><span></span></div>
+    <div class="achse"><span></span><div><span>0 %</span><span>50 %</span><span>100 %</span></div><span></span></div>
   </section>
 
   <section class="karte">
@@ -169,6 +173,17 @@ td .kat { display: inline-block; font-size: 11px; font-weight: 600; background: 
 </div>
 
 <section class="karte mt">
+  <h2>So lässt es sich ausbauen</h2>
+  <p class="erkl">Der Versuch ist als Grundlage gebaut. Jeder dieser Schritte lässt sich mit denselben Testfällen und derselben Bewertung messen.</p>
+  <div class="ausbau">
+    <div><b>Stärkeres Modell einsetzen</b><span>Ein großes Cloud-Modell oder ein größeres lokales Modell auf einem Server mit Grafikkarte. Im Code ist das eine zusätzliche Klasse, die Bewertung bleibt gleich.</span></div>
+    <div><b>Umgangssprache in die Suche</b><span>Das Alphabetische Verzeichnis kennt rund 89.000 Begriffe wie „Hexenschuss“. Als zweiter Suchindex würde es viele Suchfehler beheben.</span></div>
+    <div><b>Zeilen ohne Diagnose aussortieren</b><span>Die KI allein erkannte 4 von 6 solcher Zeilen. Als Vorfilter vor der Suche könnte der Assistent dann „unsicher“ sagen.</span></div>
+    <div><b>Mit echten Texten prüfen</b><span>Anonymisierte Diagnosezeilen aus einer Klinik, Nebendiagnosen und Kodierregeln wie Kreuz und Stern, gemeinsam mit Kodierfachkräften bewertet.</span></div>
+  </div>
+</section>
+
+<section class="karte mt">
   <h2>Fälle durchsehen</h2>
   <p class="erkl">Die 59 selbst geschriebenen Diagnosezeilen mit Abkürzungen, Tippfehlern und Umgangssprache. Sechs davon enthalten keine Diagnose, dort wäre „unsicher“ richtig gewesen. Grün heißt, die KI hat den ersten Suchtreffer übernommen, gelb, sie ist davon abgewichen.</p>
   <div class="filter" role="group" aria-label="Fälle filtern">
@@ -186,7 +201,7 @@ td .kat { display: inline-block; font-size: 11px; font-weight: 600; background: 
 
 <footer class="fuss">
   <div><h2>So wurde gemessen</h2><p>Die Textsuche (BM25) durchsucht nur die Systematik, nie das Alphabet, aus dem die Testfälle stammen. Die KI (gemma3:4b über Ollama, nur CPU) wählt aus den 20 besten Treffern einen Code oder sagt „unsicher“. Einstellungen wurden nur an 63 Übungsfällen erprobt und danach nicht mehr geändert. Code und Methode: <a href="{REPO}">GitHub</a>.</p></div>
-  <div><h2>Grenzen</h2><p>Ein Prototyp, kein Medizinprodukt; ein Mensch entscheidet. Die Testfälle stammen aus dem Alphabetischen Verzeichnis und aus selbst geschriebenen Zeilen, nicht aus echten Arztbriefen. Getestet ist ein kleines lokales Modell; ein großes Cloud-Modell dürfte deutlich besser abschneiden. Stromkosten geschätzt mit <span id="annahme"></span>.</p></div>
+  <div><h2>Grenzen</h2><p>Ein Prototyp, kein Medizinprodukt; ein Mensch entscheidet. Die Testfälle stammen aus dem Alphabetischen Verzeichnis und aus selbst geschriebenen Zeilen, nicht aus echten Arztbriefen. Getestet ist bewusst ein kleines, kostenloses Modell; ein großes Modell dürfte deutlich besser abschneiden. Auf dem Test-Laptop (nur CPU) brauchte die KI mit Suche im Mittel <span id="zeit"></span> je Diagnose; das hängt stark vom Gerät ab.</p></div>
   <div><h2>Daten und Quelle</h2><p>{QUELLE} Titel von Codes, die erst durch die 4. oder 5. Stelle entstehen, sind aus Kategorie und Unterteilung zusammengesetzt. Stand: <span id="stand"></span>.</p></div>
 </footer>
 </div>
@@ -209,10 +224,10 @@ const FEHLER = [
 ];
 let quelle = "alphabet", filter = "alle";
 
-function balken(ziel, v, wert, lo, hi, mitZeit) {
+function balken(v, wert, lo, hi) {
   return `<div class="zeile${v.ki ? " ki" : ""}"><span class="name">${esc(v.name)}</span>
     <div class="bahn"><i class="fuell" style="width:${100 * wert}%"></i><i class="ci" style="left:${100 * lo}%;width:${100 * (hi - lo)}%"></i></div>
-    <span class="wert">${pz(wert)}</span><span class="zeit">${mitZeit ? zeit(v.zeit) : ""}</span></div>`;
+    <span class="wert">${pz(wert)}</span></div>`;
 }
 
 function zeichnen() {
@@ -222,13 +237,14 @@ function zeichnen() {
   const plus = Math.round(100 * (vg.ki - vg.suche));
   $("k-plus").textContent = (plus >= 0 ? "+" : "") + plus + " Punkte";
   $("k-plus-txt").textContent = `${pz(vg.suche)} → ${pz(vg.ki)}. Nur KI richtig: ${vg.nur_ki}×, nur Suche: ${vg.nur_suche}× (${pzahl(vg.p)})`;
-  $("k-zeit").textContent = zeit(ki.zeit);
-  $("k-zeit-txt").textContent = `Median; 95 % der Fälle unter ${zeit(ki.p95)}. Die Suche allein braucht ${zeit(q.varianten[1].zeit)}.`;
-  $("k-kosten").textContent = "≈ " + D.kosten.strom_eur.toLocaleString("de-DE") + " €";
-  $("k-kosten-txt").textContent = `Strom für rund ${D.kosten.rechenzeit_h.toLocaleString("de-DE")} Stunden Rechenzeit; keine Gebühren, keine Daten verlassen den Rechner`;
+  $("k-d3").textContent = pz(ki.d3);
+  $("k-d3-txt").textContent = `Erste drei Stellen richtig; Suche allein ${pz(q.varianten[1].d3)}`;
+  const gr = q.ampel["grün"] || {}, ge = q.ampel["gelb"] || {};
+  $("k-gruen").textContent = pz(gr.treffer);
+  $("k-gruen-txt").textContent = `Bei gelber Ampel nur ${pz(ge.treffer)}. Grün heißt, die KI übernimmt den ersten Suchtreffer`;
 
-  $("v-top1").innerHTML = q.varianten.map((v) => balken("t", v, v.top1, v.lo, v.hi, true)).join("");
-  $("v-d3").innerHTML = q.varianten.map((v) => balken("d", v, v.d3, v.d3lo, v.d3hi, false)).join("");
+  $("v-top1").innerHTML = q.varianten.map((v) => balken(v, v.top1, v.lo, v.hi)).join("");
+  $("v-d3").innerHTML = q.varianten.map((v) => balken(v, v.d3, v.d3lo, v.d3hi)).join("");
 
   const s = q.sicherheit;
   $("s-paar").innerHTML = [["Angegebene Sicherheit (Mittel)", s.mittel, "var(--grau)"], ["Tatsächlich richtig", s.treffer, "var(--cyan)"]]
@@ -276,7 +292,7 @@ document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("cl
   faelle();
 }));
 $("stand").textContent = D.stand;
-$("annahme").textContent = `${D.kosten.watt} Watt und ${D.kosten.preis.toLocaleString("de-DE")} € je Kilowattstunde`;
+$("zeit").textContent = zeit(D.zeit_s);
 zeichnen();
 faelle();
 </script>

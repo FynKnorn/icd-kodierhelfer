@@ -4,7 +4,7 @@ Aufruf aus dem Projektordner:  python -m kodierhelfer.dashboard [--zurueck URL]
 
 Schreibt results/dashboard/index.html und die Schrift daneben. Die Seite rechnet nichts Neues,
 sondern zeigt die Zahlen aus Schritt 5 (Testteil): Trefferquoten mit 95-%-Intervall, den gepaarten
-Vergleich, Selbsteinschätzung gegen Ampel, Fehlerarten, Zeit und Kosten. Einzelfälle zeigt sie nur
+Vergleich, Selbsteinschätzung gegen Ampel und Fehlerarten. Einzelfälle zeigt sie nur
 für die selbst geschriebenen Diagnosezeilen; ICD-Codes und -Titel stammen aus der ICD-10-GM 2026
 (Quellenangabe im Fuß der Seite). Die Vorlage liegt daneben in dashboard.html.
 """
@@ -19,8 +19,7 @@ from pathlib import Path
 import duckdb
 
 from kodierhelfer import config
-from kodierhelfer.bewertung import (KI, LEISTUNG_W, STROMPREIS_EUR_KWH, ampel, faelle, fehlerarten,
-                                    kennzahlen, vergleich)
+from kodierhelfer.bewertung import KI, ampel, faelle, fehlerarten, kennzahlen, vergleich
 
 ZIEL = config.RESULTS_DIR / "dashboard"
 VORLAGE = Path(__file__).with_name("dashboard.html")
@@ -82,9 +81,7 @@ def daten_sammeln(con: duckdb.DuckDBPyConnection) -> dict:
         })
     return {
         "quellen": quellen,
-        "kosten": {"rechenzeit_h": _r(1000 * zeit / 3600, 1),
-                   "strom_eur": _r(1000 * zeit / 3600 * LEISTUNG_W / 1000 * STROMPREIS_EUR_KWH, 2),
-                   "watt": LEISTUNG_W, "preis": STROMPREIS_EUR_KWH},
+        "zeit_s": _r(zeit, 1),   # nur klein im Fuß: hängt stark vom Gerät ab
         "faelle": faelle_hand,
         "stand": date.today().strftime("%d.%m.%Y"),
     }
